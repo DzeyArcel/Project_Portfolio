@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount Calculator</title>
+    <style>
+        body {
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            background: url('368854-animated-scenic-wallpaper.jpg') no-repeat center center/ cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator {
+            background: rgba(255, 255, 255, 0.338);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .calculator h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-align: center;
+        }
+        .calculator label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .calculator input {
+            width: 92%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .calculator button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .calculator button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Discount Calculator</h2>
+    <label for="originalPrice">Original Price:</label>
+    <input type="number" id="originalPrice" placeholder="Enter original price">
+
+    <label for="discountPercent">Discount Percentage:</label>
+    <input type="number" id="discountPercent" placeholder="Enter discount percentage">
+
+    <button onclick="calculateDiscount()">Calculate</button>
+
+    <div class="result" id="result"></div>
+
+    <br>
+
+    <button onclick="navigateToPage('index.html')">Back</button>
+</div>
+
+<script>
+    function calculateDiscount() {
+        let originalPrice = parseFloat(document.getElementById('originalPrice').value);
+        let discountPercent = parseFloat(document.getElementById('discountPercent').value);
+
+        let result = (isNaN(originalPrice) || isNaN(discountPercent)) 
+            ? "Please enter valid numbers." 
+            : "Discounted Price: $" + (originalPrice - (originalPrice * discountPercent / 100)).toFixed(2);
+
+        document.getElementById('result').innerHTML = result;
+    }
+
+    function navigateToPage(page) {
+            window.location.href = page;
+        }
+</script>
+
+</body>
+</html>

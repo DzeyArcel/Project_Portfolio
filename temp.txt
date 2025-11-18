@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .converter {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        input, select, button {
+            margin: 10px 0;
+            padding: 8px;
+            font-size: 16px;
+        }
+        .output {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="converter">
+        <h2>Temperature Converter</h2>
+        <input type="number" id="temperature" placeholder="Enter temperature">
+        <select id="scale">
+            <option value="Celsius">Celsius to Fahrenheit</option>
+            <option value="Fahrenheit">Fahrenheit to Celsius</option>
+        </select>
+        <br>
+        <button onclick="convertTemperature()">Convert</button>
+        <div class="output" id="output"></div>
+  <br>
+        <button onclick="navigateToPage('index.html')">Back</button>
+    </div>
+
+    <script>
+        function convertTemperature() {
+            const temp = parseFloat(document.getElementById('temperature').value);
+            const scale = document.getElementById('scale').value;
+            let convertedTemp;
+
+            if (isNaN(temp)) {
+                document.getElementById('output').innerHTML = "Please enter a valid number.";
+                return;
+            }
+
+            convertedTemp = scale === 'Celsius' ? 
+                            (temp * 9/5) + 32 : 
+                            (temp - 32) * 5/9;
+
+            const result = scale === 'Celsius' ? 
+                           `${temp}°C is ${convertedTemp.toFixed(2)}°F` : 
+                           `${temp}°F is ${convertedTemp.toFixed(2)}°C`;
+
+            document.getElementById('output').innerHTML = result;
+        }
+
+        function navigateToPage(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>
